@@ -152,6 +152,7 @@ function initOpeningInvitation() {
 
   const revealInvitation = () => {
     overlay.classList.add('fade-out');
+    overlay.style.pointerEvents = 'none';
     document.body.classList.remove('is-locked');
   };
 
@@ -241,6 +242,12 @@ function initOpeningInvitation() {
       }, { once: true });
     };
     card.addEventListener('transitionend', finishOpening);
+
+    // Safety fallback: guaranteed unlock after 1200ms so scrolling is never trapped
+    setTimeout(() => {
+      revealInvitation();
+      overlay.classList.add('is-hidden');
+    }, 1200);
   };
 
   // Both cover interactions share one opening and audio path.
