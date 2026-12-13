@@ -2248,6 +2248,118 @@ a {
 
 }
 
+/* =========================================================================
+   BRIDE & GROOM INDIVIDUAL PORTRAITS SECTION
+   ========================================================================= */
+.couple-section {
+  position: relative;
+  padding: 5.5rem 0;
+  background: linear-gradient(180deg, var(--color-ivory) 0%, #FFF9F3 50%, var(--color-ivory) 100%);
+  overflow: hidden;
+}
+
+.couple-portraits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  max-width: 920px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.couple-portrait-card {
+  background: rgba(255, 252, 247, 0.94);
+  border: 1px solid rgba(181, 138, 77, 0.28);
+  border-radius: 22px;
+  padding: 1.5rem 1.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.couple-portrait-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.couple-portrait-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 160px 160px 18px 18px;
+  overflow: hidden;
+  border: 2px solid rgba(181, 138, 77, 0.35);
+  background: var(--color-blush-light);
+  box-shadow: inset 0 0 0 4px rgba(255, 252, 247, 0.7);
+}
+
+.couple-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s ease;
+}
+
+.couple-portrait-card:hover .couple-portrait-img {
+  transform: scale(1.03);
+}
+
+.couple-portrait-info {
+  margin-top: 1.4rem;
+}
+
+.couple-role-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  background: var(--color-blush-light);
+  border: 1px solid rgba(216, 167, 160, 0.45);
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+}
+
+.couple-person-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 600;
+  color: var(--color-brown);
+  margin: 0.7rem 0 0.3rem;
+  line-height: 1.15;
+}
+
+.couple-parents-line {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-gold-dark);
+  margin-bottom: 0.7rem;
+}
+
+.couple-person-bio {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--color-brown-light);
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+@media (max-width: 720px) {
+  .couple-section {
+    padding: 3.5rem 0;
+  }
+  .couple-portraits-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 420px;
+  }
+  .couple-portrait-card {
+    padding: 1.25rem 1.15rem 1.65rem;
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
